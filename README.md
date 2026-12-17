@@ -5,7 +5,7 @@ Motor LLM que responde consultas de inscriptores del Registro de la Propiedad In
 ## Requisitos
 
 - Python 3.10 o superior
-- Una API key de Anthropic
+- Una API key de Gemini (Google AI Studio, nivel gratuito) o de Anthropic
 
 ## Cómo correrlo
 
@@ -43,9 +43,11 @@ Completar `.env`. El motor funciona con dos proveedores y se elige con `PROVEEDO
 Después ejecutar:
 
 ```bash
-python src/motor.py    # una consulta de ejemplo
-python src/medir.py    # las 5 consultas de medición con promedios
+python src/motor.py
+python src/medir.py
 ```
+
+`motor.py` ejecuta una consulta de ejemplo y `medir.py` corre las 5 consultas de medición con sus promedios.
 
 ## Estructura
 
@@ -54,5 +56,5 @@ src/
   motor.py        contrato de datos (Entrada y Salida), medición, reintento y manejo de errores
   proveedores.py  llamada a Gemini o Anthropic con una misma interfaz
   prompt.py       plantillas del prompt
-  medir.py    ejecuta 5 consultas y calcula promedios
+  medir.py        ejecuta 5 consultas y calcula promedios
 ```
