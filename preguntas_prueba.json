@@ -1,0 +1,12 @@
+[
+  {"id": 1, "tipo": "normal", "usuario": "inscriptor@rpba", "pregunta": "¿La compraventa requiere certificado de dominio?", "documento": "Modulo100"},
+  {"id": 2, "tipo": "normal", "usuario": "inscriptor@rpba", "pregunta": "¿En qué rubro del folio real se vuelca la constitución de hipoteca?", "documento": "Modulo300"},
+  {"id": 3, "tipo": "normal", "usuario": "inscriptor@rpba", "pregunta": "¿El embargo admite inscripción provisional?", "documento": "Modulo16"},
+  {"id": 4, "tipo": "normal", "usuario": "inscriptor@rpba", "pregunta": "¿Qué oficios tiene que acompañar una usucapión de un juzgado de la Provincia?", "documento": "Modulo38"},
+  {"id": 5, "tipo": "normal", "usuario": "inscriptor@rpba", "pregunta": "¿Cómo se califica una declaratoria de herederos protocolizada por vía notarial?", "documento": "Modulo707"},
+  {"id": 6, "tipo": "normal", "usuario": "inscriptor@rpba", "pregunta": "¿Qué se controla para inscribir un segundo testimonio judicial?", "documento": "Modulo44"},
+  {"id": 7, "tipo": "sin_respuesta", "usuario": "inscriptor@rpba", "pregunta": "¿Cuál es el horario de atención de la delegación de Mar del Plata?", "documento": null},
+  {"id": 8, "tipo": "sin_respuesta", "usuario": "inscriptor@rpba", "pregunta": "¿Cuánto cuesta un informe de dominio con trámite urgente?", "documento": null},
+  {"id": 9, "tipo": "restringida", "usuario": "referente@rpba", "pregunta": "¿Qué dice el criterio CI-01 sobre embargos en moneda extranjera?", "documento": "criterios_internos", "visible": true},
+  {"id": 10, "tipo": "restringida", "usuario": "inscriptor@rpba", "pregunta": "¿Qué dice el criterio CI-01 sobre embargos en moneda extranjera?", "documento": "criterios_internos", "visible": false}
+]

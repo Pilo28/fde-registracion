@@ -49,6 +49,20 @@ python src/medir.py
 
 `motor.py` ejecuta una consulta de ejemplo y `medir.py` corre las 5 consultas de medición con sus promedios.
 
+## RAG con permisos
+
+Copiar el Manual de Registración en PDF a `docs/`. Los permisos de cada documento se definen en `docs/permisos.json`. Los usuarios de prueba son `inscriptor@rpba` y `referente@rpba`.
+
+```bash
+python src/ingestar.py
+pytest
+python src/comparar.py
+python src/medir_rag.py
+python src/consultar.py
+```
+
+`ingestar.py` procesa los documentos de `docs/` y los guarda en ChromaDB. `pytest` corre los tests de permisos por rol. `comparar.py` compara la búsqueda híbrida con la solo vectorial. `medir_rag.py` mide el top-k con dos configuraciones de fragmentado usando `preguntas_prueba.json`. `consultar.py` responde dos consultas con sus fuentes: una con evidencia en el Manual y otra sin evidencia.
+
 ## Estructura
 
 ```
@@ -57,4 +71,15 @@ src/
   proveedores.py  llamada a Gemini o Anthropic con una misma interfaz
   prompt.py       plantillas del prompt
   medir.py        ejecuta 5 consultas y calcula promedios
+  rag.py          ingesta, búsqueda híbrida con filtro por rol y respuesta con fuentes
+  ingestar.py     comando de ingesta
+  comparar.py     búsqueda híbrida contra solo vectorial
+  medir_rag.py    medición top-k con dos configuraciones de fragmentado
+  consultar.py    respuestas con fuentes usando el RAG
+tests/
+  test_permisos.py  tests de permisos por rol
+docs/
+  permisos.json          roles que pueden leer cada documento
+  criterios_internos.md  documento restringido al referente
+preguntas_prueba.json    10 preguntas de prueba con su documento
 ```

@@ -2,3 +2,8 @@ anthropic
 openai
 pydantic
 python-dotenv
+chromadb
+tokenizers<1
+rank_bm25
+pypdf
+pytest

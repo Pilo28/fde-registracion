@@ -49,17 +49,17 @@ class Salida(BaseModel):
     codigo_acto: Optional[str] = Field(default=None, pattern=r"^\d{1,4}$")
     requisitos: list[str]
     modelo_asiento: Optional[str] = None
-    requiere_referente: bool
+    requiere_humano: bool
     confianza: float = Field(ge=0, le=1)
 
     @model_validator(mode="after")
     def reglas_de_negocio(self):
         if self.categoria == Categoria.fuera_de_alcance:
             return self
-        if not self.requisitos:
-            raise ValueError("una consulta registral tiene que tener al menos un requisito")
-        if self.confianza < 0.6 and not self.requiere_referente:
-            raise ValueError("con confianza menor a 0.6 hay que derivar al referente")
+        if not self.requisitos and not self.requiere_humano:
+            raise ValueError("sin requisitos hay que derivar a una persona")
+        if self.confianza < 0.6 and not self.requiere_humano:
+            raise ValueError("con confianza menor a 0.6 hay que derivar a una persona")
         return self
 
 
@@ -70,8 +70,8 @@ def limpiar(texto: str) -> str:
     return texto.strip()
 
 
-def llamar_modelo(mensaje: str) -> tuple[str, int, int]:
-    texto, t_in, t_out = proveedores.llamar(PROVEEDOR, SISTEMA, mensaje, MODELO)
+def llamar_modelo(mensaje: str, sistema: str = SISTEMA) -> tuple[str, int, int]:
+    texto, t_in, t_out = proveedores.llamar(PROVEEDOR, sistema, mensaje, MODELO)
     return limpiar(texto), t_in, t_out
 
 
@@ -83,7 +83,10 @@ def errores_legibles(e: ValidationError) -> list[dict]:
 
 
 def motor(entrada: Entrada) -> dict:
-    base = CONSULTA.format(consulta=entrada.consulta, codigo_acto=entrada.codigo_acto or "no informado")
+    return generar(CONSULTA.format(consulta=entrada.consulta, codigo_acto=entrada.codigo_acto or "no informado"))
+
+
+def generar(base: str, sistema: str = SISTEMA) -> dict:
     mensaje = base
     tokens_entrada = tokens_salida = 0
     errores: list[dict] = []
@@ -100,7 +103,7 @@ def motor(entrada: Entrada) -> dict:
 
     for intento in (1, 2):
         try:
-            texto, t_in, t_out = llamar_modelo(mensaje)
+            texto, t_in, t_out = llamar_modelo(mensaje, sistema)
         except proveedores.ErrorLimite:
             log.error("Límite de uso de la API alcanzado")
             return {"ok": False, "error": "limite_de_uso", **metricas()}

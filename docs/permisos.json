@@ -1,0 +1,4 @@
+{
+  "criterios_internos.md": ["referente"],
+  "*.pdf": ["inscriptor", "referente"]
+}
